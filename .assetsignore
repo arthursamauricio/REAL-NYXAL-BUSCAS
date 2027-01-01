@@ -1,0 +1,13 @@
+# Bloqueia arquivos internos e de configuração de serem servidos publicamente
+.git
+.gitignore
+.htaccess
+.nyxal-roadmap-afiliados.md
+.assetsignore
+README.md
+netlify.toml
+vercel.json
+wrangler.jsonc
+worker.js
+functions
+netlify
