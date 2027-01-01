@@ -5,26 +5,8 @@
 (function () {
   const $ = (id) => document.getElementById(id);
 
-  // Ícone SVG minimalista de gato cinza (sem brilho neon) usado como fallback de imagem
-  const FALLBACK_IMG =
-    'data:image/svg+xml;charset=UTF-8,' +
-    encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="375" viewBox="0 0 600 375">
-        <rect width="600" height="375" fill="#181b22"/>
-        <g transform="translate(240, 105)" fill="none" stroke="#9ca3af" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
-          <path d="M18 46 L12 10 L46 28 Q60 24 74 28 L108 10 L102 46 Q116 64 112 88 Q106 118 60 120 Q14 118 8 88 Q4 64 18 46 Z" fill="#272c37"/>
-          <circle cx="42" cy="68" r="4.5" fill="#d1d5db" stroke="none"/>
-          <circle cx="78" cy="68" r="4.5" fill="#d1d5db" stroke="none"/>
-          <path d="M55 82 L65 82 L60 88 Z" fill="#9ca3af" stroke="none"/>
-          <path d="M48 94 Q60 102 72 94" stroke-width="3.5"/>
-          <line x1="12" y1="78" x2="32" y2="80" stroke-width="3"/>
-          <line x1="12" y1="88" x2="32" y2="88" stroke-width="3"/>
-          <line x1="108" y1="78" x2="88" y2="80" stroke-width="3"/>
-          <line x1="108" y1="88" x2="88" y2="88" stroke-width="3"/>
-        </g>
-        <text x="300" y="272" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="16" font-weight="600">Real Nyxal Buscas</text>
-      </svg>`
-    );
+  // Fallback confiável usando o próprio mascote PNG local (evita quebra de SVG inline em minificadores)
+  const FALLBACK_IMG = 'assets/nyxal-mascot-clean.png';
 
   const state = {
     query: '',
