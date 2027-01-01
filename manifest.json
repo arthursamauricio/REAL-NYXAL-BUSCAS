@@ -1,0 +1,22 @@
+{
+  "name": "Real Nyxal Buscas",
+  "short_name": "Real Nyxal",
+  "description": "Busca inteligente por orçamento para produtos, eletrônicos, imóveis, viagens e hotéis.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#111318",
+  "theme_color": "#111318",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "assets/nyxal-favicon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/nyxal-mascot-clean.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

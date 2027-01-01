@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; connect-src 'self' https://generativelanguage.googleapis.com;" />
+  <script>
+    if (window.location.protocol === 'http:' && !['localhost', '127.0.0.1', ''].includes(window.location.hostname)) {
+      window.location.replace('https://' + window.location.href.slice(7));
+    }
+  </script>
+  <title>Real Nyxal Buscas — IA de Busca no Seu Orçamento</title>
+  <meta name="description" content="Real Nyxal Buscas: digite qualquer coisa e encontre opções de orçamento com redirecionamento seguro para plataformas oficiais." />
+  <meta name="theme-color" content="#111318" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Real Nyxal" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Real Nyxal Buscas — IA de Busca no Seu Orçamento" />
+  <meta property="og:description" content="Digite qualquer produto, eletrônico, imóvel, viagem ou hotel e encontre opções dentro do seu orçamento." />
+  <meta property="og:image" content="assets/nyxal-mascot-clean.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="assets/nyxal-favicon.png" />
+  <link rel="icon" type="image/png" href="assets/nyxal-favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-mesh" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <button class="brand-btn" id="brandResetBtn" title="Real Nyxal Buscas — Voltar ao início">
+        <span class="real-badge">REAL</span>
+        <img src="assets/nyxal-logo-white.png" alt="Real Nyxal Buscas" class="brand-logo logo-dark" />
+        <img src="assets/nyxal-logo-dark.png" alt="Real Nyxal Buscas" class="brand-logo logo-light" />
+      </button>
+
+      <div class="topbar-actions">
+        <button class="icon-pill" id="aiSettingsBtn" title="Configurar Real Nyxal IA">
+          <span class="ai-status-dot" id="aiStatusDot"></span>
+          <span class="hide-sm" id="aiStatusLabel">IA Local</span>
+        </button>
+
+        <button class="icon-pill" id="favoritesToggleBtn" title="Ver salvos">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="hide-sm">Salvos</span>
+          <span class="count-badge" id="favCountBadge">0</span>
+        </button>
+
+        <button class="icon-pill" id="termsOpenBtn" title="Termos de Uso e Isenção de Responsabilidade">
+          <span class="hide-sm">Termos</span>
+        </button>
+
+        <button class="icon-pill" id="cookieOpenBtn" title="Aviso de cookies e redirecionamento">
+          <span class="hide-sm">Cookies</span>
+        </button>
+
+        <button class="icon-pill icon-only" id="themeToggleBtn" title="Alternar tema claro/escuro" aria-label="Alternar tema">
+          <svg id="themeIconSun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="themeIconMoon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-brand-stage">
+          <div class="hero-mascot-wrap" id="heroMascotBtn" title="Conversar com a Real Nyxal IA">
+            <img src="assets/nyxal-mascot-clean.png" alt="Mascote Real Nyxal" class="hero-mascot" />
+          </div>
+          <div class="hero-wordmark-stack">
+            <span class="hero-real-tag">REAL</span>
+            <img src="assets/nyxal-logo-white.png" alt="REAL NYXAL BUSCAS" class="hero-logo-img logo-dark" />
+            <img src="assets/nyxal-logo-dark.png" alt="REAL NYXAL BUSCAS" class="hero-logo-img logo-light" />
+          </div>
+        </div>
+
+        <h1 class="hero-title">O que você procura, <span class="grad">no seu orçamento.</span></h1>
+        <p class="hero-subtitle">
+          Orçamento de referência com imagens reais e redirecionamento para ofertas oficiais em HTTPS.
+        </p>
+
+        <div class="search-shell">
+          <form class="search-box" id="searchForm" autocomplete="off">
+            <span class="search-lead-icon" aria-hidden="true">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </span>
+
+            <input type="text" id="searchInput" class="search-input" placeholder='Ex.: "Notebook gamer até R$ 4.500", "Casa 3 quartos até 650 mil"...' aria-label="O que você procura?" />
+
+            <div class="budget-inline" title="Definir orçamento máximo manualmente (opcional)">
+              <span class="budget-inline-prefix">Até R$</span>
+              <input type="text" inputmode="numeric" id="budgetInput" class="budget-inline-input" placeholder="Sem limite" aria-label="Orçamento máximo em reais" />
+            </div>
+
+            <button type="button" class="search-voice-btn" id="voiceBtn" title="Buscar por voz (pt-BR)" aria-label="Buscar por voz">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+            </button>
+
+            <button type="submit" class="search-submit-btn" id="searchSubmitBtn">Buscar com IA</button>
+          </form>
+
+          <div class="search-mode-bar">
+            <button type="button" class="toggle-chip" id="autoRedirectBtn" title="Ao buscar, abrir o link da plataforma principal no seu orçamento">
+              Redirecionar ao buscar: <strong id="autoRedirectLabel">Desligado</strong>
+            </button>
+            <button type="button" class="toggle-chip active" id="redirectWarnToggleBtn" title="Mostrar aviso antes de sair para lojas externas">
+              Aviso de redirecionamento: <strong id="redirectWarnLabel">Ativo</strong>
+            </button>
+          </div>
+
+          <div class="prompts-row" id="promptsRow"></div>
+          <div class="history-row" id="historyRow"></div>
+
+          <div class="ai-thinking" id="aiThinking">
+            <img src="assets/nyxal-mascot-clean.png" alt="Real Nyxal analisando" />
+            <div>
+              <div class="ai-thinking-text">Real Nyxal IA está buscando exatamente o que você pediu...</div>
+              <div class="ai-thinking-sub" id="aiThinkingSub">Filtrando marca, categoria e orçamento</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="resultsSection">
+      <nav class="cat-strip" id="categoryStrip" aria-label="Categorias"></nav>
+      <div class="disclaimer-strip" role="note">
+        <span><strong>Aviso importante:</strong> somos apenas um buscador e redirecionador. Não vendemos produtos nem nos responsabilizamos por preço, entrega, garantia ou eventuais golpes em sites de terceiros.</span>
+        <button type="button" id="disclaimerTermsBtn">Ler Termos de Uso</button>
+      </div>
+      <div class="ai-summary-card" id="aiSummaryCard"></div>
+
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <div class="slider-control">
+            <span>Teto:</span>
+            <strong id="sliderLabel">Sem limite</strong>
+            <input type="range" id="budgetSlider" min="0" max="10000" step="100" value="0" aria-label="Ajustar orçamento máximo" />
+          </div>
+
+          <button class="toggle-chip active" id="onlyInBudgetBtn">Só no orçamento</button>
+
+          <div class="tx-pills" id="transactionPills" style="display:none">
+            <button type="button" class="tx-pill active" data-tx="todos">Todos</button>
+            <button type="button" class="tx-pill" data-tx="comprar">Comprar</button>
+            <button type="button" class="tx-pill" data-tx="alugar">Alugar</button>
+          </div>
+        </div>
+
+        <div class="toolbar-group">
+          <select id="sortSelect" class="sort-select" aria-label="Ordenar resultados">
+            <option value="ia">Ordenar: Recomendação IA</option>
+            <option value="menor">Menor preço</option>
+            <option value="maior">Maior preço</option>
+            <option value="avaliacao">Melhor avaliação</option>
+            <option value="economia">Maior desconto</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2 class="section-title" id="resultsHeading">Destaques do Real Nyxal</h2>
+        <span class="section-count" id="resultsCount"></span>
+      </div>
+
+      <div class="results-grid" id="resultsGrid"></div>
+
+      <div class="empty-state" id="emptyState" style="display:none">
+        <img src="assets/nyxal-mascot-sad.png" alt="Mascote Real Nyxal triste com lupa quebrada" class="sad-mascot" id="emptyMascotImg" />
+        <h3 id="emptyTitle">Nada coube exatamente nesse orçamento</h3>
+        <p id="emptyDesc">Tente aumentar o valor máximo ou abrir os links ao vivo abaixo para conferir ofertas reais.</p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <button class="search-submit-btn" id="emptyStretchBtn" type="button">Aumentar orçamento +25%</button>
+          <button class="btn-details" style="height:46px;padding:0 18px;border-radius:999px" id="emptyResetBtn" type="button">Limpar filtros</button>
+        </div>
+      </div>
+
+      <div id="nearBudgetWrap" style="display:none">
+        <div class="section-head">
+          <h2 class="section-title">Quase lá — opções logo acima do teto</h2>
+          <span class="section-count">Vale considerar se puder esticar um pouco</span>
+        </div>
+        <div class="results-grid" id="nearBudgetGrid"></div>
+      </div>
+
+      <div class="live-platforms-box" id="livePlatformsBox">
+        <div class="live-platforms-head">
+          <div>
+            <h3>Buscar ao vivo nas maiores plataformas</h3>
+            <p id="livePlatformsDesc">Links diretos com aviso de redirecionamento para validar preço real:</p>
+          </div>
+        </div>
+        <div class="platform-links-grid" id="platformLinksGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/nyxal-mascot-clean.png" alt="Mascote Real Nyxal" class="footer-mascot" />
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="real-badge">REAL</span>
+          <img src="assets/nyxal-logo-white.png" alt="Real Nyxal Buscas" class="footer-logo logo-dark" />
+          <img src="assets/nyxal-logo-dark.png" alt="Real Nyxal Buscas" class="footer-logo logo-light" />
+        </div>
+      </div>
+      <p class="footer-note">
+        <strong>Real Nyxal Buscas</strong> — Buscador independente por orçamento. Não vendemos produtos, não intermediamos pagamentos e não nos responsabilizamos por ofertas, valores, entregas ou eventuais fraudes em plataformas externas.
+        <button type="button" class="footer-legal-link" id="footerTermsBtn">Termos de Uso e Isenção de Responsabilidade</button>.
+      </p>
+    </div>
+  </footer>
+
+  <!-- BANNER DE COOKIES -->
+  <div class="cookie-banner" id="cookieBanner" role="region" aria-label="Aviso de cookies">
+    <img src="assets/nyxal-mascot-clean.png" alt="Mascote Real Nyxal" />
+    <div class="cookie-copy">
+      <strong>Cookies e privacidade</strong>
+      <span>Usamos apenas armazenamento local do navegador (salvos, tema e orçamento) e redirecionamento externo em HTTPS. Não coletamos dados pessoais.</span>
+    </div>
+    <div class="cookie-actions">
+      <button type="button" class="btn-details" id="cookieEssentialBtn">Apenas essenciais</button>
+      <button type="button" class="search-submit-btn" style="height:38px;padding:0 16px" id="cookieAcceptBtn">Entendi</button>
+    </div>
+  </div>
+
+  <!-- MODAL DE REDIRECIONAMENTO EXTERNO -->
+  <div class="modal-backdrop" id="redirectModal">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-label="Aviso de redirecionamento">
+      <button class="modal-close" data-close="redirectModal" type="button" aria-label="Fechar">X</button>
+      <div class="settings-body">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px">
+          <img src="assets/nyxal-mascot-clean.png" alt="Mascote Real Nyxal" style="width:56px;height:56px;object-fit:contain" />
+          <div>
+            <h2 style="font-family:var(--font-display);font-size:1.25rem">Redirecionamento para oferta externa</h2>
+            <p id="redirectDestLabel" style="font-size:0.85rem;color:var(--accent);font-weight:700"></p>
+          </div>
+        </div>
+        <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.55;margin-bottom:12px">
+          Você está saindo do <strong>Real Nyxal Buscas</strong> para um site externo. Atuamos apenas como mecanismo de busca e redirecionamento.
+        </p>
+        <div class="legal-box">
+          <strong>Isenção de responsabilidade e segurança:</strong>
+          <ul class="legal-list">
+            <li>Não vendemos produtos, não processamos pagamentos e não garantimos estoque ou preço exibido na loja externa.</li>
+            <li>Não nos responsabilizamos pela entrega, qualidade, troca, garantia ou por eventuais golpes praticados por terceiros.</li>
+            <li>Antes de pagar, confira o domínio oficial (HTTPS), reputação do vendedor e desconfie de valores muito abaixo do mercado.</li>
+          </ul>
+        </div>
+        <div style="display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap">
+          <button type="button" class="footer-legal-link" id="redirectTermsBtn" style="font-size:0.82rem">Ver Termos de Uso completos</button>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button type="button" class="btn-details" style="height:42px;padding:0 16px" data-close="redirectModal">Cancelar</button>
+            <a id="redirectConfirmLink" class="search-submit-btn" style="height:42px;padding:0 20px" href="#" target="_blank" rel="noopener noreferrer">Ciente, ir para o site ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="compare-dock" id="compareDock">
+    <span class="compare-dock-info" id="compareDockInfo">2 itens selecionados</span>
+    <button class="compare-dock-btn" id="openCompareBtn" type="button">Comparar agora</button>
+    <button class="compare-dock-clear" id="clearCompareBtn" type="button">Limpar</button>
+  </div>
+
+  <button class="chat-fab" id="chatFab" type="button" title="Abrir assistente Real Nyxal IA">
+    <img src="assets/nyxal-mascot-clean.png" alt="Real Nyxal IA" />
+    <span class="chat-fab-label"><strong>Real Nyxal IA</strong><span>Perguntar ou refinar</span></span>
+  </button>
+
+  <aside class="chat-drawer" id="chatDrawer" aria-label="Chat com Real Nyxal IA">
+    <div class="chat-header">
+      <div class="chat-header-info">
+        <img src="assets/nyxal-mascot-clean.png" alt="Real Nyxal" />
+        <div><strong>Real Nyxal IA</strong><span id="chatModeLabel">Online • Busca por orçamento</span></div>
+      </div>
+      <button class="modal-close" style="position:static" id="chatCloseBtn" type="button" aria-label="Fechar chat">X</button>
+    </div>
+    <div class="chat-messages" id="chatMessages"></div>
+    <div class="chat-suggestions">
+      <button class="chat-sug-btn" data-chat="Qual você recomenda?">Qual recomenda?</button>
+      <button class="chat-sug-btn" data-chat="Compara os principais">Comparar</button>
+      <button class="chat-sug-btn" data-chat="Mostra os mais baratos">Mais baratos</button>
+      <button class="chat-sug-btn" data-chat="Aumenta o orçamento em 20%">+20% orçamento</button>
+      <button class="chat-sug-btn" data-chat="Limpar filtros">Limpar</button>
+    </div>
+    <form class="chat-input-bar" id="chatForm">
+      <input type="text" id="chatInput" placeholder="Ex.: tem mais barato? aumenta 20%..." autocomplete="off" />
+      <button type="submit" class="chat-send-btn" aria-label="Enviar mensagem">Ir</button>
+    </form>
+  </aside>
+
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-label="Detalhes do item">
+      <button class="modal-close" data-close="detailModal" type="button" aria-label="Fechar">X</button>
+      <div id="detailModalContent"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="compareModal">
+    <div class="modal-card wide" role="dialog" aria-modal="true" aria-label="Comparar opções">
+      <button class="modal-close" data-close="compareModal" type="button" aria-label="Fechar">X</button>
+      <div class="settings-body" id="compareModalContent"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="aiSettingsModal">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-label="Configurações da Nyxal IA">
+      <button class="modal-close" data-close="aiSettingsModal" type="button" aria-label="Fechar">X</button>
+      <div class="settings-body">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px">
+          <img src="assets/nyxal-mascot-clean.png" alt="Nyxal" style="width:58px;height:58px;object-fit:contain" />
+          <div>
+            <h2 style="font-family:var(--font-display);font-size:1.3rem">Motor Real Nyxal IA</h2>
+            <p style="font-size:0.84rem;color:var(--text-secondary)">Ativo localmente • Protegido com HTTPS</p>
+          </div>
+        </div>
+        <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.55;margin-bottom:14px">
+          A <strong>Real Nyxal IA</strong> interpreta buscas em português sem enviar seus dados para servidores próprios.
+        </p>
+        <div style="padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--border)">
+          <label for="geminiKeyInput" style="font-size:0.82rem;font-weight:700">Opcional: Conectar chave Google Gemini API</label>
+          <input type="password" id="geminiKeyInput" class="settings-input" placeholder="AIza..." />
+          <div style="display:flex;gap:10px;justify-content:flex-end">
+            <button type="button" class="btn-details" style="height:40px;padding:0 16px" id="clearGeminiKeyBtn">Usar só IA Local</button>
+            <button type="button" class="search-submit-btn" style="height:40px;padding:0 18px" id="saveGeminiKeyBtn">Salvar chave</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE TERMOS DE USO E ISENÇÃO DE RESPONSABILIDADE -->
+  <div class="modal-backdrop" id="termsModal">
+    <div class="modal-card wide" role="dialog" aria-modal="true" aria-label="Termos de Uso e Isenção de Responsabilidade">
+      <button class="modal-close" data-close="termsModal" type="button" aria-label="Fechar">X</button>
+      <div class="settings-body">
+        <h2 style="font-family:var(--font-display);font-size:1.3rem;margin-bottom:8px">Termos de Uso e Isenção de Responsabilidade</h2>
+        <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:14px">
+          Ao utilizar o <strong>Real Nyxal Buscas</strong>, você declara ciência e concordância com as regras abaixo:
+        </p>
+        <div class="legal-box">
+          <strong>1. Natureza do Serviço (Apenas Buscador e Redirecionador)</strong>
+          <p style="margin-top:4px">O Real Nyxal Buscas é uma ferramenta independente de pesquisa e comparação de orçamento na internet. Não somos loja, marketplace, imobiliária, agência de viagens nem intermediadores de pagamento.</p>
+        </div>
+        <div class="legal-box">
+          <strong>2. Isenção Total de Responsabilidade (Oferta, Valor, Entrega e Golpes)</strong>
+          <ul class="legal-list">
+            <li><strong>Preços e disponibilidade:</strong> valores exibidos são referências obtidas no momento da busca e podem mudar sem aviso no site de destino.</li>
+            <li><strong>Entrega e pós-venda:</strong> não nos responsabilizamos por prazos de envio, extravios, defeitos, garantias, cancelamentos ou reembolsos.</li>
+            <li><strong>Fraudes e golpes na internet:</strong> não temos controle sobre vendedores terceiros e não nos responsabilizamos por eventuais golpes, anúncios falsos ou sites fraudulentos. A conferência da idoneidade da loja (domínio, CNPJ, avaliações e meio de pagamento seguro) é de responsabilidade exclusiva do usuário antes de concluir qualquer compra.</li>
+          </ul>
+        </div>
+        <div class="legal-box">
+          <strong>3. Transparência sobre Links e Afiliados</strong>
+          <p style="margin-top:4px">Parte dos links exibidos pode conter identificadores de afiliado que geram comissão para manter o serviço gratuito, sem custo adicional para você. Plataformas sem programa de afiliados continuam sendo exibidas normalmente para preservar a melhor opção de orçamento.</p>
+        </div>
+        <div style="display:flex;justify-content:flex-end">
+          <button type="button" class="search-submit-btn" style="height:40px;padding:0 20px" data-close="termsModal">Entendi e concordo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="ai-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
